@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243d">
+<title>特定技能・自動車運送業 試験対策</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Hiragino Kaku Gothic ProN", sans-serif;
+  background: #f1f4f8;
+  color: #1c2938;
+}
+
+header {
+  background: #10243d;
+  color: white;
+  padding: 25px 18px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 22px;
+  margin: 5px 0;
+}
+
+header p {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  padding: 18px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+
+h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  text-align: center;
+}
+
+.stat {
+  background: #edf3fa;
+  border-radius: 12px;
+  padding: 13px 5px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 23px;
+  color: #1765bd;
+}
+
+.stat span {
+  font-size: 12px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.main-btn {
+  width: 100%;
+  color: white;
+  background: #1765bd;
+  margin-top: 10px;
+}
+
+.sub-btn {
+  width: 100%;
+  color: #1765bd;
+  background: #e6f0fc;
+  margin-top: 10px;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  background: #f2f5f9;
+  color: #243448;
+  text-align: left;
+  margin: 10px 0;
+  border: 2px solid transparent;
+}
+
+.option.selected {
+  border-color: #1765bd;
+  background: #e5f0ff;
+}
+
+.option.correct {
+  background: #d9f6e5;
+  border-color: #1b9b56;
+}
+
+.option.wrong {
+  background: #ffe3e3;
+  border-color: #dc4545;
+}
+
+.progress {
+  height: 9px;
+  background: #e4eaf1;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 14px 0;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #1765bd;
+  width: 0%;
+  transition: width .2s;
+}
+
+.hidden {
+  display: none;
+}
+
+#question {
+  line-height: 1.8;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#explanation {
+  background: #edf7ff;
+  padding: 14px;
+  border-radius: 10px;
+  line-height: 1.7;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #7c8795;
+  font-size: 12px;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🚚 特定技能・自動車運送業</h1>
+  <p>運転技能・安全管理・交通ルール 試験対策</p>
+</header>
+
+<div class="container">
+
+  <section id="home">
+
+    <div class="card">
+      <h2>📚 学習メニュー</h2>
+      <p>自動車運送業の試験対策を始めましょう。</p>
+      <div class="stats">
+        <div class="stat">
+          <strong id="total">10</strong>
+          <span>問題数</span>
+        </div>
+        <div class="stat">
+          <strong id="savedCorrect">0</strong>
+          <span>正解数</span>
+        </div>
+        <div class="stat">
+          <strong id="savedRate">0%</strong>
+          <span>正答率</span>
+        </div>
+      </div>
+      <button class="main-btn" onclick="startQuiz(false)">
+        学習を始める
+      </button>
+      <button class="sub-btn" onclick="startQuiz(true)">
+        問題をランダムに出題
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>📖 学習について</h2>
+      <p>・問題を読んで正しい答えを選択します。</p>
+      <p>・回答後に正解と解説を確認できます。</p>
+      <p>・学習結果はこの端末に保存されます。</p>
+    </div>
+
+    <div class="card">
+      <h2>📊 学習記録</h2>
+      <p>回答数：<strong id="answered">0</strong> 問</p>
+      <p>正解数：<strong id="correctCount">0</strong> 問</p>
+      <p>不正解数：<strong id="wrongCount">0</strong> 問</p>
+      <button class="sub-btn" onclick="resetStats()">
+        学習記録をリセット
+      </button>
+    </div>
+
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between">
+        <strong id="category">安全管理</strong>
+        <span id="counter">1 / 10</span>
+      </div>
+
+      <div class="progress">
+        <div class="progress-bar" id="progress"></div>
+      </div>
+
+      <p id="question"></p>
+
+      <div id="options"></div>
+
+      <div id="explanation" class="hidden"></div>
+
+      <button class="main-btn" id="checkBtn" onclick="checkAnswer()">
+        回答する
+      </button>
+
+      <button class="sub-btn hidden" id="nextBtn" onclick="nextQuestion()">
+        次の問題へ
+      </button>
+
+      <button class="sub-btn" onclick="goHome()">
+        メニューに戻る
+      </button>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card" style="text-align:center">
+      <h2>🎉 試験結果</h2>
+      <p style="font-size:35px;color:#1765bd;font-weight:bold"
+         id="score">0点</p>
+      <p id="resultText"></p>
+      <p id="resultDetail"></p>
+      <button class="main-btn" onclick="startQuiz(false)">
+        もう一度挑戦する
+      </button>
+      <button class="sub-btn" onclick="goHome()">
+        メニューに戻る
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  特定技能・自動車運送業 試験対策アプリ
+</footer>
+
+<script>
+
+const questions = [
+
+{
+category:"安全管理",
+question:"運転前に必ず確認するべきことはどれですか。",
+options:[
+"車両の日常点検",
+"ラジオの音量",
+"車内の温度",
+"座席の色"
+],
+answer:0,
+explanation:"運転前にはブレーキ、タイヤ、灯火類などの車両点検を行います。"
+},
+
+{
+category:"交通ルール",
+question:"赤信号の場合、運転者はどうしなければなりませんか。",
+options:[
+"速度を上げる",
+"停止する",
+"警音器を鳴らす",
+"そのまま進む"
+],
+answer:1,
+explanation:"赤信号では停止位置の直前で停止しなければなりません。"
+},
+
+{
+category:"安全運転",
+question:"雨の日に運転するとき、特に注意することは何ですか。",
+options:[
+"急ブレーキを使う",
+"車間距離を短くする",
+"速度を落として車間距離を十分に取る",
+"前の車に近づく"
+],
+answer:2,
+explanation:"雨の日は路面が滑りやすくなるため、速度を落とし、車間距離を十分に確保します。"
+},
+
+{
+category:"健康管理",
+question:"運転中に強い眠気を感じた場合、どうしますか。",
+options:[
+"窓を開けて走り続ける",
+"速度を上げる",
+"安全な場所に停車して休憩する",
+"音楽を大きくする"
+],
+answer:2,
+explanation:"眠気を感じた場合は、安全な場所に停車して休憩することが大切です。"
+},
+
+{
+category:"車両点検",
+question:"タイヤの空気圧が不足すると、どのような危険がありますか。",
+options:[
+"燃費が悪くなるなどの問題が起こる",
+"必ず速度が上がる",
+"ブレーキが不要になる",
+"車両が軽くなる"
+],
+answer:0,
+explanation:"空気圧不足は燃費の悪化やタイヤの異常発熱などにつながります。"
+},
+
+{
+category:"安全運転",
+question:"交差点に近づくとき、最も大切なことは何ですか。",
+options:[
+"周囲の安全を確認する",
+"速度を上げる",
+"前の車だけを見る",
+"急いで通過する"
+],
+answer:0,
+explanation:"交差点では歩行者、自転車、他の車両など周囲の安全確認が重要です。"
+},
+
+{
+category:"運転技能",
+question:"荷物を積載するときに大切なことは何ですか。",
+options:[
+"荷物を片側に集中させる",
+"荷物を確実に固定する",
+"荷物を高く積み上げる",
+"固定しなくてもよい"
+],
+answer:1,
+explanation:"荷物は偏りがないように積み、走行中に動かないよう確実に固定します。"
+},
+
+{
+category:"交通ルール",
+question:"踏切を通過するときに必要な行動はどれですか。",
+options:[
+"速度を上げる",
+"安全確認をせずに通過する",
+"一時停止して安全を確認する",
+"警報機が鳴っていても進む"
+],
+answer:2,
+explanation:"踏切では原則として直前で一時停止し、安全を確認します。"
+},
+
+{
+category:"安全管理",
+question:"事故が発生した場合、最初に行うべきことは何ですか。",
+options:[
+"そのまま走り去る",
+"安全を確保し、負傷者を救護する",
+"車両を放置する",
+"会社にだけ連絡する"
+],
+answer:1,
+explanation:"事故時は二次事故を防止し、負傷者の救護や必要な通報を行います。"
+},
+
+{
+category:"健康管理",
+question:"安全運転のために大切なことはどれですか。",
+options:[
+"十分な睡眠と健康管理",
+"休憩を取らないこと",
+"疲れていても運転すること",
+"食事を抜くこと"
+],
+answer:0,
+explanation:"十分な睡眠と日々の健康管理は、安全運転の基本です。"
+}
+
+];
+
+let quizQuestions = [];
+let current = 0;
+let selected = null;
+let score = 0;
+let answered = false;
+
+let stats = JSON.parse(
+  localStorage.getItem("transportStats") ||
+  '{"answered":0,"correct":0,"wrong":0}'
+);
+
+function saveStats(){
+  localStorage.setItem("transportStats",JSON.stringify(stats));
+}
+
+function updateStats(){
+  document.getElementById("savedCorrect").textContent=stats.correct;
+  document.getElementById("answered").textContent=stats.answered;
+  document.getElementById("correctCount").textContent=stats.correct;
+  document.getElementById("wrongCount").textContent=stats.wrong;
+
+  let rate=stats.answered
+    ?Math.round(stats.correct/stats.answered*100):0;
+
+  document.getElementById("savedRate").textContent=rate+"%";
+}
+
+function showSection(id){
+  ["home","quiz","result"].forEach(s=>{
+    document.getElementById(s).classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function startQuiz(random){
+  quizQuestions=[...questions];
+
+  if(random){
+    quizQuestions.sort(()=>Math.random()-0.5);
+  }
+
+  current=0;
+  score=0;
+  showSection("quiz");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  selected=null;
+  answered=false;
+
+  const q=quizQuestions[current];
+
+  document.getElementById("category").textContent=q.category;
+  document.getElementById("counter").textContent=
+    (current+1)+" / "+quizQuestions.length;
+
+  document.getElementById("progress").style.width=
+    ((current+1)/quizQuestions.length*100)+"%";
+
+  document.getElementById("question").textContent=
+    "Q"+(current+1)+". "+q.question;
+
+  const options=document.getElementById("options");
+  options.innerHTML="";
+
+  q.options.forEach((option,index)=>{
+    const btn=document.createElement("button");
+    btn.className="option";
+    btn.textContent=["A","B","C","D"][index]+"．"+option;
+
+    btn.onclick=()=>{
+      if(answered)return;
+      selected=index;
+      document.querySelectorAll(".option").forEach(b=>{
+        b.classList.remove("selected");
+      });
+      btn.classList.add("selected");
+    };
+
+    options.appendChild(btn);
+  });
+
+  document.getElementById("explanation").classList.add("hidden");
+  document.getElementById("checkBtn").classList.remove("hidden");
+  document.getElementById("nextBtn").classList.add("hidden");
+}
+
+function checkAnswer(){
+  if(selected===null){
+    alert("答えを選択してください。");
+    return;
+  }
+
+  answered=true;
+  const q=quizQuestions[current];
+  const buttons=document.querySelectorAll(".option");
+
+  buttons.forEach((btn,index)=>{
+    if(index===q.answer)btn.classList.add("correct");
+    else if(index===selected)btn.classList.add("wrong");
+  });
+
+  if(selected===q.answer){
+    score++;
+    stats.correct++;
+  }else{
+    stats.wrong++;
+  }
+
+  stats.answered++;
+  saveStats();
+  updateStats();
+
+  const explanation=document.getElementById("explanation");
+  explanation.textContent=
+    (selected===q.answer?"⭕ 正解です！":"❌ 不正解です。")+
+    " 正解："+["A","B","C","D"][q.answer]+
+    "．"+q.options[q.answer]+
+    " 解説："+q.explanation;
+
+  explanation.classList.remove("hidden");
+  document.getElementById("checkBtn").classList.add("hidden");
+  document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+function nextQuestion(){
+  current++;
+
+  if(current<quizQuestions.length){
+    renderQuestion();
+  }else{
+    showResult();
+  }
+}
+
+function showResult(){
+  showSection("result");
+
+  let rate=Math.round(score/quizQuestions.length*100);
+
+  document.getElementById("score").textContent=rate+"点";
+
+  document.getElementById("resultText").textContent=
+    rate>=80?"素晴らしいです！よくできました。":
+    rate>=60?"よく頑張りました。もう一度復習しましょう。":
+    "もう一度勉強して挑戦しましょう。";
+
+  document.getElementById("resultDetail").textContent=
+    "全"+quizQuestions.length+"問中、"+score+
+    "問正解、"+(quizQuestions.length-score)+"問不正解";
+}
+
+function goHome(){
+  showSection("home");
+  updateStats();
+}
+
+function resetStats(){
+  if(confirm("学習記録をリセットしますか？")){
+    stats={answered:0,correct:0,wrong:0};
+    saveStats();
+    updateStats();
+  }
+}
+
+updateStats();
+
+</script>
+</body>
+</html>
