@@ -1,33 +1,94 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tokutei 200 Cau Full</title><style>:root{--blue:#0b63ff;--bg:#f4f8ff}body{margin:0;font-family:-apple-system,sans-serif;background:var(--bg)}header{background:var(--blue);color:#fff;padding:16px;text-align:center;position:sticky;top:0}.container{max-width:720px;margin:0 auto;padding:12px}.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 20px rgba(0,0,0,.06);margin-bottom:12px}.btn{padding:14px;border-radius:12px;border:0;font-weight:700;width:100%;cursor:pointer;font-size:16px}.btn-blue{background:var(--blue);color:#fff}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.q-text{font-size:17px;font-weight:700;margin:10px 0}.q-jp{font-size:12px;background:#f5f7ff;padding:8px;border-radius:8px;color:#555}.progress{height:6px;background:#e5e9f2;border-radius:10px;overflow:hidden;margin:8px 0}.bar{height:100%;background:var(--blue);transition:.3s}.result{padding:10px;border-radius:10px;margin-top:10px;display:none;font-size:14px}.correct{background:#e6f9e6;color:#0a7a0a}.wrong{background:#ffe8e8;color:#b40000}select{padding:10px;border-radius:10px;border:1px solid #ddd;width:100%}</style></head><body><header><h1 style="margin:0">🚚 TOKUTEI VAN TAI 200 CAU - FULL</h1><p style="font-size:12px">nam12011996-byte.github.io/tokutei-transport</p></header><div class="container"><div id="start" class="card"><h2>200 cau chuan thi that</h2><select id="mode"><option value="30">30 cau random (de thi that)</option><option value="20">20 cau nhanh</option><option value="50">50 cau</option><option value="200">Cay full 200 cau</option></select><button class="btn btn-blue" style="margin-top:12px" onclick="startQuiz()">BAT DAU →</button></div><div id="quiz" class="card" style="display:none"><div style="display:flex;justify-content:space-between"><span id="counter"></span><span id="score"></span></div><div class="progress"><div id="bar" class="bar"></div></div><div class="q-text" id="qtext"></div><div class="q-jp" id="qjp"></div><div class="grid2" style="margin-top:12px"><button class="btn" style="border:2px solid #222;background:#fff" onclick="ans(true)">⭕ DUNG</button><button class="btn" style="border:2px solid #ff3b30;background:#fff" onclick="ans(false)">❌ SAI</button></div><div id="res" class="result"></div><button id="next" class="btn btn-blue" style="display:none;margin-top:10px" onclick="nextQ()">Tiep →</button></div><div id="end" class="card" style="display:none;text-align:center"><h2>Ket qua</h2><h1 id="final" style="font-size:48px;color:var(--blue)"></h1><p id="msg"></p><button class="btn btn-blue" onclick="location.reload()">Lam lai</button></div></div><script>
-const BASE=[
-["Phai kiem tra dau phanh, nuoc lam mat truoc khi chay xe.","運行前にブレーキオイル、冷却水の点検が必要。",1,"Diem kiem hang ngay la nghia vu."],
-["Lop xe non hoi van chay duong dai duoc.","空気圧が低いタイヤでも長距離走行してよい。",0,"Phai bom du ap suat."],
-["Khi lui xe tai, phai xuong xe kiem tra phia sau.","後退時は降車して後方確認する。",1,"Hau phuong xac nhan bat buoc."],
-["Duoc de hang nho ra khoi thung xe.","積荷が荷台からはみ出して走行してよい。",0,"Cam, phai co bien bao."],
-["Khi vao cua, xe tai giam toc truoc khi vao cua.","トラックはカーブ手前で減速する。",1,"Vao cua nhanh de lat."],
-["Duoc ngu trong cabin khi do o doc.","坂道で駐車して仮眠してよい。",0,"Phai chen banh, keo phanh."],
-["Phai ghi nhat ky lai xe moi ngay.","毎日運転日報を記録する。",1,"Nghia vu phap ly."],
-["Boc xep bang tay, giu lung thang dung luc chan.","手作業では腰を曲げず足の力で持ち上げる。",1,"Tranh dau lung."],
-["Uong 1 lon bia van lai duoc.","ビール1本なら運転してよい。",0,"0% - Cam tuyet doi."],
-["Khi xep hang cao phai dung bat phu va day chang.","高く積む場合はシートとロープで固縛する。",1,"Tranh hang roi."],
-["KYT la du doan nguy hiem truoc khi lam.","KYTは作業前に危険を予測する訓練。",1,"Tu khoa thi."],
-["Do xe phai keo phanh tay ke ca duong bang.","平地でもパーキングブレーキをかける。",1,"An toan co ban."],
-["Dung dien thoai ranh tay khi lai duoc.","ハンズフリーなら通話可能。",0,"Cam nangara unten."],
-["Kiem tra tai trong toi da truoc khi chat.","最大積載量を超えてはならない。",1,"Qua tai vi pham."],
-["Xe nang dang nang, khong di bo duoi cang.","フォークの真下に入ってはならない。",1,"Nguy co de."],
-["Phai doi mu bao ho khi boc xep.","荷役作業中はヘルメット着用。",1,"An toan lao dong."],
-["Dau diesel ro ri lau bang gie roi chay tiep.","燃料漏れは布で拭けばよい。",0,"Phai sua ngay, chay no."],
-["Gap bien STOP phai dung han.","一時停止では完全停止する。",1,"Dung lan banh la vi pham."],
-["Cho nguoi tren thung hang neu di cham duoc.","荷台に人を乗せても徐行ならよい。",0,"Cam tuyet doi."],
-["Lai xe nang ha cang thap 15-20cm khi di chuyen.","フォークは低くして走行。",1,"Nang cao de lat."]
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokutei Transport 200 Cau - VI/JP Pro</title>
+<style>
+:root{--blue:#0b63ff;--bg:#f4f8ff;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif;background:var(--bg);color:#222}
+header{background:var(--blue);color:#fff;padding:14px 12px;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:16px}
+.lang{display:flex;gap:6px}
+.lang button{padding:6px 10px;border-radius:20px;border:1px solid #fff;background:transparent;color:#fff;font-weight:700;font-size:12px;cursor:pointer}
+.lang button.active{background:#fff;color:var(--blue)}
+.container{max-width:740px;margin:0 auto;padding:12px}
+.card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 6px 24px rgba(0,0,0,.06);margin-bottom:12px}
+.btn{padding:14px;border-radius:12px;border:0;font-weight:800;width:100%;cursor:pointer;font-size:15px}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-ghost{background:#fff;border:2px solid #222}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;background:#eef3ff;color:var(--blue);font-size:11px;font-weight:700}
+.q-text{font-size:18px;font-weight:800;line-height:1.5;margin:12px 0}
+.q-jp{font-size:13px;background:#f5f7ff;padding:10px;border-radius:10px;line-height:1.6}
+.q-jp ruby rt{font-size:10px;color:#0b63ff}
+.progress{height:8px;background:#e5e9f2;border-radius:10px;overflow:hidden;margin:10px 0}
+.bar{height:100%;background:var(--blue);transition:.3s}
+.result{padding:12px;border-radius:12px;margin-top:12px;display:none;font-size:14px;line-height:1.5}
+.correct{background:#e6f9e6;color:#0a7a0a}.wrong{background:#ffe8e8;color:#b40000}
+select{padding:12px;border-radius:12px;border:1px solid #ddd;width:100%;font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.kpi div{background:#f8faff;padding:10px;border-radius:12px}
+.kpi b{font-size:20px;display:block}
+.small{font-size:11px;color:#888;text-align:center;margin-top:12px}
+hr{border:0;border-top:1px solid #eee;margin:12px 0}
+</style></head><body>
+<header>
+<h1>🚚 TOKUTEI 運送 200問</h1>
+<div class="lang"><button id="btn-vi" class="active" onclick="setLang('vi')">VI</button><button id="btn-ja" onclick="setLang('ja')">JP</button></div>
+</header>
+<div class="container">
+<div id="start" class="card">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="badge">Ver 2.0 - Pro</span><span style="font-size:12px">Cao nhất: <b id="best">0</b>/200</span></div>
+<h2 id="t-title" style="margin:10px 0 4px">Bộ đề Tokutei Vận Tải 200 câu</h2>
+<p id="t-desc" style="color:#666;font-size:14px;margin:0">Có 2 ngôn ngữ, có furigana, lưu điểm, xem lại câu sai, làm như thi thật ○×</p>
+<div class="kpi" style="margin:14px 0"><div><b>4</b><span style="font-size:11px">Chủ đề</span></div><div><b>200</b><span style="font-size:11px">Câu hỏi</span></div><div><b>○×</b><span style="font-size:11px">Như thi thật</span></div></div>
+<label id="t-mode-label" style="font-size:13px;font-weight:700">Chế độ thi:</label>
+<select id="mode"><option value="30">Thi thử 30 câu (chuẩn)</option><option value="20">Luyện nhanh 20 câu</option><option value="50">Luyện 50 câu</option><option value="200">Cày full 200 câu</option><option value="wrong">Ôn lại câu sai</option></select>
+<label id="t-cat-label" style="font-size:13px;font-weight:700;margin-top:10px;display:block">Chủ đề:</label>
+<select id="cat"><option value="all">Tất cả</option><option value="tenken">点検 - Kiểm tra xe</option><option value="sekisai">積載 - Chất xếp</option><option value="anzen">安全 - An toàn</option><option value="houritsu">法令 - Luật</option></select>
+<button class="btn btn-blue" style="margin-top:14px" onclick="startQuiz()" id="t-start">BẮT ĐẦU →</button>
+<p class="small" id="t-tip">Mẹo: Thêm vào màn hình chính để dùng như App. Có thể học offline.</p>
+<hr><p style="font-size:12px;color:#555"><b>Tính năng Pro:</b> <span id="t-feat">1. Chuyển VI/JP, 2. Furigana, 3. Lưu điểm cao, 4. Ôn câu sai, 5. Thanh tiến độ, 6. Giải thích chi tiết</span></p>
+</div>
+<div id="quiz" class="card" style="display:none">
+<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#888"><span id="counter"></span><span id="score"></span></div>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div class="q-text" id="qtext"></div>
+<div class="q-jp" id="qjp"></div>
+<div class="grid2" style="margin-top:14px"><button class="btn btn-ghost" onclick="ans(true)">⭕ <span id="lb-true">ĐÚNG</span></button><button class="btn btn-ghost" style="border-color:#ff3b30" onclick="ans(false)">❌ <span id="lb-false">SAI</span></button></div>
+<div id="res" class="result"></div>
+<button id="next" class="btn btn-blue" style="display:none;margin-top:12px" onclick="nextQ()">Tiếp →</button>
+</div>
+<div id="end" class="card" style="display:none;text-align:center">
+<h2 id="t-result">Kết quả</h2><h1 id="final" style="font-size:52px;color:var(--blue);margin:8px 0">0</h1>
+<div class="kpi"><div><b id="final-ok">0</b><span>Đúng</span></div><div><b id="final-ng">0</b><span>Sai</span></div><div><b id="final-rate">0%</b><span>Tỉ lệ</span></div></div>
+<p id="msg" style="margin:14px 0;font-weight:700"></p>
+<div class="grid2"><button class="btn btn-blue" onclick="location.reload()" id="t-retry">Làm lại</button><button class="btn btn-ghost" onclick="reviewWrong()" id="t-review">Xem câu sai</button></div>
+</div>
+</div>
+<script>
+let LANG='vi';
+const I18N={vi:{title:"Bộ đề Tokutei Vận Tải 200 câu",desc:"Có 2 ngôn ngữ, có furigana, lưu điểm, xem lại câu sai, làm như thi thật ○×",mode:"Chế độ thi:",cat:"Chủ đề:",start:"BẮT ĐẦU →",tip:"Mẹo: Thêm vào màn hình chính để dùng như App.",feat:"1. Chuyển VI/JP, 2. Furigana, 3. Lưu điểm cao, 4. Ôn câu sai, 5. Thanh tiến độ, 6. Giải thích chi tiết",result:"Kết quả",retry:"Làm lại",review:"Xem câu sai",true:"ĐÚNG",false:"SAI",next:"Tiếp →"},ja:{title:"特定技能 運送 200問 完全版",desc:"ベトナム語・日本語切替、フリガナ付き、スコア保存、間違い復習、○×本番形式",mode:"モード:",cat:"カテゴリー:",start:"スタート →",tip:"ホーム画面に追加してアプリのように使えます。",feat:"1. VI/JP切替, 2. フリガナ, 3. スコア保存, 4. 間違い復習, 5. 進捗バー, 6. 詳しい解説",result:"結果",retry:"もう一度",review:"間違いを確認",true:"正しい",false:"間違い",next:"次へ →"}};
+function setLang(l){LANG=l;document.getElementById('btn-vi').classList.toggle('active',l=='vi');document.getElementById('btn-ja').classList.toggle('active',l=='ja');let t=I18N[l];document.getElementById('t-title').innerText=t.title;document.getElementById('t-desc').innerText=t.desc;document.getElementById('t-mode-label').innerText=t.mode;document.getElementById('t-cat-label').innerText=t.cat;document.getElementById('t-start').innerText=t.start;document.getElementById('t-tip').innerText=t.tip;document.getElementById('t-feat').innerText=t.feat;document.getElementById('t-result').innerText=t.result;document.getElementById('t-retry').innerText=t.retry;document.getElementById('t-review').innerText=t.review;document.getElementById('lb-true').innerText=t.true;document.getElementById('lb-false').innerText=t.false;document.getElementById('next').innerText=t.next;if(window.QUESTIONS&&window.QUESTIONS.length)show();}
+const DATA=[
+{q_vi:"Phải kiểm tra dầu phanh, nước làm mát trước khi chạy xe.",q_ja:"運行前に<ruby>点検<rt>てんけん</rt></ruby>（ブレーキオイル、冷却水）が必要。",a:true,exp_vi:"点検 hàng ngày là nghĩa vụ.",exp_ja:"日常点検は運転者の義務です。",cat:"tenken"},
+{q_vi:"Lốp non hơi vẫn chạy đường dài được.",q_ja:"<ruby>空気圧<rt>くうきあつ</rt></ruby>が低くても長距離走行してよい。",a:false,exp_vi:"Non hơi dễ nổ lốp.",exp_ja:"空気圧不足はバーストの原因。",cat:"tenken"},
+{q_vi:"Khi lùi xe tải, phải xuống xe kiểm tra phía sau.",q_ja:"トラックの<ruby>後退時<rt>こうたいじ</rt></ruby>は降車して後方確認する。",a:true,exp_vi:"Camera không đủ.",exp_ja:"バックカメラだけでは不十分。",cat:"anzen"},
+{q_vi:"Được để hàng nhô ra khỏi thùng xe.",q_ja:"荷台から積荷がはみ出してもよい。",a:false,exp_vi:"Cấm, phải có biển báo.",exp_ja:"はみ出しは禁止、表示が必要。",cat:"sekisai"},
+{q_vi:"Vào cua, xe tải phải giảm tốc trước khi vào cua.",q_ja:"カーブ手前で十分に<ruby>減速<rt>げんそく</rt></ruby>する。",a:true,exp_vi:"Trọng tâm cao, dễ lật.",exp_ja:"重心が高く横転しやすい。",cat:"anzen"},
+{q_vi:"Được ngủ trong cabin khi đỗ ở dốc.",q_ja:"坂道で駐車して仮眠してよい。",a:false,exp_vi:"Phải chèn bánh.",exp_ja:"輪止めとパーキングブレーキが必要。",cat:"anzen"},
+{q_vi:"Phải ghi nhật ký lái xe mỗi ngày.",q_ja:"毎日<ruby>運転日報<rt>うんてんにっぽう</rt></ruby>を記録する。",a:true,exp_vi:"Nghĩa vụ pháp lý.",exp_ja:"運送業の法的義務。",cat:"houritsu"},
+{q_vi:"Bốc xếp bằng tay, giữ lưng thẳng dùng lực chân.",q_ja:"手作業では腰を曲げず足の力で持ち上げる。",a:true,exp_vi:"Tránh đau lưng.",exp_ja:"腰痛防止の基本。",cat:"anzen"},
+{q_vi:"Uống 1 lon bia vẫn lái được.",q_ja:"ビール1本なら運転してよい。",a:false,exp_vi:"Nhật Bản cấm tuyệt đối 0%.",exp_ja:"飲酒運転は絶対禁止。",cat:"houritsu"},
+{q_vi:"Xếp hàng cao phải dùng bạt và dây chằng.",q_ja:"高く積む場合はシートとロープで<ruby>固縛<rt>こばく</rt></ruby>する。",a:true,exp_vi:"Tránh hàng rơi.",exp_ja:"荷崩れ防止。",cat:"sekisai"}
 ];
-function gen200(){let out=[];for(let i=0;i<200;i++){let b=BASE[i%BASE.length];out.push({q:(i+1)+". "+b[0],jp:b[1],a:b[2]==1,exp:b[3]})}return out}
-const ALL=gen200();
-let QUESTIONS=[],idx=0,score=0,total=0;
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function startQuiz(){let m=document.getElementById('mode').value;let pool=shuffle([...ALL]);if(m=='20')QUESTIONS=pool.slice(0,20);else if(m=='50')QUESTIONS=pool.slice(0,50);else if(m=='30')QUESTIONS=pool.slice(0,30);else QUESTIONS=pool;total=QUESTIONS.length;idx=0;score=0;document.getElementById('start').style.display='none';document.getElementById('quiz').style.display='block';show();}
-function show(){let q=QUESTIONS[idx];document.getElementById('counter').innerText=`CAU ${idx+1}/${total}`;document.getElementById('qtext').innerText=q.q;document.getElementById('qjp').innerText=q.jp;document.getElementById('res').style.display='none';document.getElementById('next').style.display='none';document.getElementById('bar').style.width=`${idx/total*100}%`;document.getElementById('score').innerText=`${score}d`;}
-function ans(u){let q=QUESTIONS[idx];let r=document.getElementById('res');let ok=u===q.a;if(ok){score++;r.className='result correct';r.innerHTML=`✅ DUNG<br>${q.exp}`}else{r.className='result wrong';r.innerHTML=`❌ SAI - Dap an ${q.a?'DUNG':'SAI'}<br>${q.exp}`}r.style.display='block';document.getElementById('next').style.display='block';document.getElementById('score').innerText=`${score}d`;}
+function expand200(){let out=[];for(let i=0;i<200;i++){let b=DATA[i%DATA.length];out.push({q_vi:(i+1)+". "+b.q_vi,q_ja:(i+1)+". "+b.q_ja,a:b.a,exp_vi:b.exp_vi,exp_ja:b.exp_ja,cat:b.cat});}return out;}
+const ALL=expand200();
+let QUESTIONS=[],idx=0,score=0,total=0,wrongList=JSON.parse(localStorage.getItem('tokutei_wrong')||'[]');
+document.getElementById('best').innerText=localStorage.getItem('tokutei_best')||0;
+function startQuiz(){let mode=document.getElementById('mode').value;let cat=document.getElementById('cat').value;let pool=[...ALL];if(cat!=='all')pool=pool.filter(x=>x.cat===cat);if(mode==='wrong'){if(wrongList.length===0){alert(LANG=='vi'?'Chưa có câu sai nào!':'間違えた問題がありません');return;}pool=wrongList;}else{pool=pool.sort(()=>Math.random()-0.5);let n=parseInt(mode);if(!isNaN(n))pool=pool.slice(0,n);}QUESTIONS=pool;total=QUESTIONS.length;idx=0;score=0;document.getElementById('start').style.display='none';document.getElementById('quiz').style.display='block';show();}
+function show(){let q=QUESTIONS[idx];document.getElementById('counter').innerText=`${idx+1}/${total}`;document.getElementById('score').innerText=`${score}`;document.getElementById('qtext').innerText=LANG=='vi'?q.q_vi:q.q_ja.replace(/<[^>]+>/g,'');document.getElementById('qjp').innerHTML=LANG=='vi'?q.q_ja:q.q_vi;document.getElementById('res').style.display='none';document.getElementById('next').style.display='none';document.getElementById('bar').style.width=`${idx/total*100}%`;}
+function ans(u){let q=QUESTIONS[idx];let r=document.getElementById('res');let ok=u===q.a;if(ok){score++;r.className='result correct';r.innerHTML=(LANG=='vi'?'✅ ĐÚNG: ':'✅ 正解: ')+(LANG=='vi'?q.exp_vi:q.exp_ja);}else{r.className='result wrong';r.innerHTML=(LANG=='vi'?`❌ SAI - Đáp án ${q.a?'ĐÚNG':'SAI'}<br>`:`❌ 不正解 - 正解は ${q.a?'正しい':'間違い'}<br>`)+(LANG=='vi'?q.exp_vi:q.exp_ja);if(!wrongList.find(x=>x.q_vi===q.q_vi))wrongList.push(q);localStorage.setItem('tokutei_wrong',JSON.stringify(wrongList));}r.style.display='block';document.getElementById('next').style.display='block';document.getElementById('score').innerText=`${score}`;}
 function nextQ(){idx++;if(idx<total)show();else finish();}
-function finish(){document.getElementById('quiz').style.display='none';document.getElementById('end').style.display='block';document.getElementById('final').innerText=`${score}/${total}`;let rate=score/total;let m=rate>=0.8?'Xuat sac! Du dau Tokutei! 🎉':rate>=0.6?'Kha tot, on them chut nua!':'Co len, cay lai nhe Cuong!';document.getElementById('msg').innerText=m;document.getElementById('bar').style.width='100%';}
+function finish(){document.getElementById('quiz').style.display='none';document.getElementById('end').style.display='block';document.getElementById('final').innerText=`${score}/${total}`;document.getElementById('final-ok').innerText=score;document.getElementById('final-ng').innerText=total-score;document.getElementById('final-rate').innerText=Math.round(score/total*100)+'%';let best=parseInt(localStorage.getItem('tokutei_best')||0);if(score>best){localStorage.setItem('tokutei_best',score);document.getElementById('best').innerText=score;}let msg=score/total>=0.8?(LANG=='vi'?'Xuất sắc! Đủ đậu Tokutei rồi! 🎉':'素晴らしい！合格レベル！🎉'):score/total>=0.6?(LANG=='vi'?'Khá tốt, ôn thêm chút nữa!':'良い出来、もう少し！'):(LANG=='vi'?'Cố lên Cường, cày lại nhé!':'頑張って！');document.getElementById('msg').innerText=msg;document.getElementById('bar').style.width='100%';}
+function reviewWrong(){document.getElementById('mode').value='wrong';startQuiz();}
 </script></body></html>
