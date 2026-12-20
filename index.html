@@ -32,5 +32,5 @@ function ans(u){clearT();let q=QUESTIONS[idx];anss[idx]=u;let r=document.getElem
 function goPrev(){clearT();if(idx>0){idx--;show();}}
 function goNext(){clearT();if(idx<total-1){idx++;show();}else{finish();}}
 function finish(){clearT();let sc=calc();document.getElementById('quiz').style.display='none';document.getElementById('end').style.display='block';document.getElementById('setNo').innerText=(MODE=='chap'?'Chương '+SEL:'Bộ trộn '+SEL);document.getElementById('final').innerText=sc+'/'+total;let pass=total==50?sc>=40:sc>=32;document.getElementById('msg').innerText=pass?'🎉 ĐẬU rồi Cường!':'Chưa đậu (Chương cần 40/50, Bộ trộn cần 32/40)';}
-let sx=0;function initSwipe(){let el=document.getElementById('quiz');el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});el.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60){if(dx<0)goNext();else goPrev();}},{passive:true});}
+let sx=0,swipeDone=false;function initSwipe(){if(swipeDone)return;swipeDone=true;let el=document.getElementById('quiz');el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});el.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60){if(dx<0)goNext();else goPrev();}},{passive:true});}
 </script></body></html>
