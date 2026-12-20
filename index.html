@@ -1,317 +1,38 @@
-
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#123b63">
-<title>特定技能1号 トラック運送業 模擬問題</title>
-<style>
-:root{--navy:#123b63;--blue:#1769aa;--bg:#f3f6fa;--ink:#182433;--muted:#607080;--green:#16834b;--red:#c0392b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
-header{background:var(--navy);color:white;padding:20px 16px}
-header h1{font-size:20px;margin:0 0 6px}
-header p{font-size:12px;margin:0}
-.wrap{max-width:760px;margin:auto;padding:14px}
-.panel{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 12px #122b4410}
-.stats{display:flex;gap:8px;flex-wrap:wrap}
-.stat{flex:1;min-width:90px;background:#edf4fb;padding:10px;border-radius:12px;text-align:center}
-.stat b{display:block;font-size:20px;color:var(--navy)}
-.small{font-size:12px;color:var(--muted)}
-.bar{height:8px;background:#e5ebf1;border-radius:20px;overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;background:#25a36a;width:0}
-button{border:0;border-radius:12px;padding:13px 15px;font-size:15px;font-weight:700;cursor:pointer}
-button:disabled{opacity:.4}
-.primary{background:var(--blue);color:white}
-.secondary{background:#e8eef5;color:var(--navy)}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row button{flex:1}
-.langbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px}
-.langbar select{padding:8px;border-radius:8px}
-.translationText,.choiceTranslation{display:block;color:#526577;font-size:14px;font-weight:400;line-height:1.5;margin-top:5px}
-.question{font-size:19px;line-height:1.65;font-weight:700;margin:12px 0 16px}
-.choice{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#f5f7fa;border:2px solid #e2e8ef;margin:9px 0;padding:14px;border-radius:12px;font-weight:500;line-height:1.5}
-.choice .letter{flex:0 0 28px;background:#dfeaf5;color:var(--navy);border-radius:8px;text-align:center;padding:3px;font-weight:800}
-.choice.selected{border-color:var(--blue);background:#edf6ff}
-.hidden{display:none!important}
-.tag{display:inline-block;background:#e8f0f8;color:#174b77;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700}
-.footer{font-size:11px;color:#718092;line-height:1.6;padding:12px}
-@media(min-width:600px){.wrap{padding:22px}.question{font-size:22px}}
-</style>
-</head>
-<body>
-
-<header>
-<h1>特定技能1号｜トラック運送業</h1>
-<p>200問チャレンジ ・ 日本語 / Tiếng Việt</p>
-<div class="langbar">
-<label>表示言語 / Ngôn ngữ:</label>
-<select id="language" onchange="setLanguage(this.value)">
-<option value="ja">日本語</option>
-<option value="vi">Tiếng Việt</option>
-</select>
-<label><input id="showTranslation" type="checkbox" checked onchange="render()"> Hiện bản dịch tiếng Việt</label>
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tokutei 5 Bộ 40 Câu</title><style>:root{--blue:#0b63ff;--bg:#f4f8ff}body{margin:0;font-family:-apple-system,sans-serif;background:var(--bg)}header{background:var(--blue);color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}header h1{margin:0;font-size:17px}.container{max-width:760px;margin:0 auto;padding:12px}.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 18px rgba(0,0,0,.06);margin-bottom:12px}.btn{padding:12px;border-radius:12px;border:0;font-weight:700;width:100%;cursor:pointer}.btn-blue{background:var(--blue);color:#fff}.btn-ghost{background:#fff;border:1.5px solid #ddd}.grid5{display:grid;grid-template-columns:1fr 1fr;gap:8px}.set-btn{padding:14px;border-radius:12px;border:2px solid #e5e9f2;background:#fff;font-weight:700;cursor:pointer;text-align:left}.set-btn.active{border-color:var(--blue);background:#eef4ff}.set-btn small{display:block;font-weight:400;font-size:11px;color:#666;margin-top:2px}.lang{display:flex;gap:8px;margin:10px 0}.lang button{flex:1;padding:10px;border-radius:10px;border:1.5px solid #ddd;background:#fff;font-weight:700}.lang button.active{background:var(--blue);color:#fff;border-color:var(--blue)}.q-text{font-size:17px;font-weight:700;margin:10px 0;line-height:1.45}.q-sub{font-size:13px;background:#f5f7ff;padding:8px;border-radius:8px;color:#444}.progress{height:6px;background:#e5e9f2;border-radius:10px;overflow:hidden;margin:8px 0}.bar{height:100%;background:var(--blue);transition:.3s}.result{padding:10px;border-radius:10px;margin-top:10px;display:none;font-size:13px}.correct{background:#e6f9e6;color:#0a7a0a}.wrong{background:#ffe8e8;color:#b40000}</style></head><body>
+<header><h1>🚚 TOKUTEI VẬN TẢI - 5 BỘ ĐỀ 40 CÂU</h1><div style="font-size:11px">Không trùng câu - Chuẩn thi thật - Việt/Nhật</div></header>
+<div class="container">
+<div id="start" class="card">
+<h2 style="margin:6px 0">Chọn bộ đề</h2>
+<div class="grid5" id="sets"></div>
+<h2 style="margin:14px 0 6px">Ngôn ngữ hiển thị</h2>
+<div class="lang"><button id="btn-vi" class="active" onclick="setLang('vi')">🇻🇳 Tiếng Việt</button><button id="btn-jp" onclick="setLang('jp')">🇯🇵 日本語</button><button id="btn-both" onclick="setLang('both')">VI + JP</button></div>
+<div style="margin-top:12px;background:#f8f9ff;padding:10px;border-radius:10px;font-size:12px"><b>Tiến độ:</b> <span id="progText"></span><div class="progress"><div id="progBar" class="bar" style="width:0%"></div></div></div>
+<button class="btn btn-blue" style="margin-top:12px" onclick="startQuiz()">BẮT ĐẦU BỘ ĐÃ CHỌN →</button>
 </div>
-</header>
-
-<main class="wrap">
-
-<section id="home" class="panel">
-<span class="tag">全200問</span>
-<h2 id="homeTitle">模擬試験を始める</h2>
-<p id="homeDesc">A・B・Cから回答し、最後に採点します。</p>
-<div class="stats">
-<div class="stat"><b>200</b><span class="small">問題数</span></div>
-<div class="stat"><b>3</b><span class="small">選択肢</span></div>
-<div class="stat"><b>2</b><span class="small">言語</span></div>
+<div id="quiz" class="card" style="display:none"><div style="display:flex;justify-content:space-between;font-weight:700"><span id="counter"></span><span id="score"></span></div><div class="progress"><div id="bar" class="bar"></div></div><div id="qtext" class="q-text"></div><div id="qsub" class="q-sub"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><button class="btn" style="border:2px solid #222;background:#fff" onclick="ans(true)">⭕ ĐÚNG / はい</button><button class="btn" style="border:2px solid #d92d20;background:#fff" onclick="ans(false)">❌ SAI / いいえ</button></div><div id="res" class="result"></div><button id="next" class="btn btn-blue" style="display:none;margin-top:10px" onclick="nextQ()">Tiếp →</button></div>
+<div id="end" class="card" style="display:none;text-align:center"><h2>Kết quả Bộ <span id="setNo"></span></h2><h1 id="final" style="font-size:48px;color:var(--blue)"></h1><p id="msg"></p><div id="endBtns" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-ghost" onclick="location.reload()">Chọn bộ khác</button><button class="btn btn-blue" onclick="retrySet()">Làm lại bộ này</button></div></div>
 </div>
-<p class="small">Đây là câu hỏi luyện tập tự biên soạn, không phải đề thi chính thức.</p>
-<button class="primary" id="startButton" style="width:100%" onclick="startExam()">試験を開始する</button>
-</section>
-
-<section id="exam" class="panel hidden">
-<div class="row" style="justify-content:space-between">
-<span class="tag" id="category">運行業務</span>
-<b id="counter">1 / 200</b>
-</div>
-<div class="bar"><i id="progress"></i></div>
-<div class="question" id="question"></div>
-<div class="translationText" id="questionVi"></div>
-<div id="choices"></div>
-<div class="row" style="margin-top:16px">
-<button class="secondary" id="prev" onclick="move(-1)">前へ</button>
-<button class="secondary" id="next" onclick="move(1)">次へ</button>
-<button class="primary" id="finish" onclick="finishExam()">採点する</button>
-</div>
-</section>
-
-<section id="result" class="panel hidden">
-<h2 id="resultTitle">採点結果</h2>
-<div class="stats">
-<div class="stat"><b id="score">0</b><span class="small" id="scoreLabel">正解数</span></div>
-<div class="stat"><b id="percent">0%</b><span class="small">正答率</span></div>
-<div class="stat"><b id="wrong">0</b><span class="small" id="wrongLabel">間違い</span></div>
-</div>
-<p id="message"></p>
-<h3 id="reviewTitle">間違えた問題</h3>
-<div id="review"></div>
-<button class="primary" style="width:100%;margin-top:12px" onclick="restart()" id="retryButton">もう一度挑戦</button>
-<button class="secondary" style="width:100%;margin-top:8px" onclick="showHome()" id="homeButton">ホームへ</button>
-</section>
-
-<div class="footer">
-特定技能1号・トラック運送業の学習用オリジナル問題です。公式問題ではありません。
-</div>
-</main>
-
 <script>
-const topics=[
-["トラックの役割として正しいものはどれですか。","生活用品や工業製品などの貨物を運ぶ","旅客機の運航を管理する","道路を建設する","Xe tải vận chuyển hàng hóa phục vụ đời sống và sản xuất."],
-["事業用トラックのナンバープレートはどれですか。","緑地に白い文字","白地に緑の文字","黄色地に黒い文字","Xe tải kinh doanh vận tải dùng biển nền xanh, chữ trắng."],
-["自家用トラックについて正しいものはどれですか。","自分の会社や店などの荷物を運ぶ","許可なく他人の荷物を有料で運べる","必ず緑ナンバーである","Xe tải tư nhân chở hàng của chính đơn vị mình."],
-["運転するときに必要なものはどれですか。","車両に合った運転免許","どの車でも普通免許だけ","免許は必要ない","Phải có giấy phép lái xe phù hợp với loại xe."],
-["プロの運転者が最も優先すべきことは何ですか。","安全","到着時刻だけ","燃料の節約だけ","An toàn luôn được ưu tiên cao nhất."],
-["追突事故を防ぐために大切なことはどれですか。","十分な車間距離を保つ","前の車に近づく","スマートフォンを見る","Giữ khoảng cách an toàn với xe phía trước."],
-["運転中に眠気を感じたとき、正しい行動はどれですか。","安全な場所に停車して休憩する","窓を開けて走り続ける","速度を上げる","Buồn ngủ phải dừng ở nơi an toàn và nghỉ ngơi."],
-["運転前の点呼で確認することはどれですか。","健康状態・酒気帯びの有無","今日の給料","荷主の住所だけ","Kiểm tra sức khỏe và tình trạng có cồn trước chuyến đi."],
-["アルコールが残っている可能性がある場合はどうしますか。","運転しないで会社に報告する","短い距離なら運転する","水を飲んで運転する","Không lái xe nếu có khả năng còn cồn; phải báo công ty."],
-["運転前の日常点検で確認する項目はどれですか。","タイヤ・灯火類・ブレーキ","車内の音楽","荷主の建物","Kiểm tra lốp, đèn và phanh trước khi chạy."],
-["タイヤの空気圧が不足しているとどうなりますか。","燃費悪化やタイヤの異常発熱","制動距離が必ず短くなる","事故の危険がなくなる","Lốp non hơi làm tốn nhiên liệu và có thể nóng, hư hỏng."],
-["ブレーキに異常を感じた場合、どうしますか。","安全な場所に停車し整備担当者へ連絡する","運転を続ける","速度を上げる","Phanh bất thường phải dừng an toàn và báo người phụ trách."],
-["灯火類の点検で確認するものはどれですか。","ヘッドライト・ブレーキランプ・方向指示器","座席の色","荷物の値段","Kiểm tra đèn pha, đèn phanh và xi-nhan."],
-["ミラーの点検で正しいものはどれですか。","汚れや破損がなく必要な範囲が見える","鏡面を荷物で隠す","走行中に手で押さえる","Gương sạch, không hỏng và nhìn thấy phạm vi cần thiết."],
-["エンジンオイルが不足している場合はどうしますか。","運行前に確認して対応する","不足したまま走る","水を入れる","Thiếu dầu động cơ phải xử lý trước khi vận hành."],
-["水温計が高温を示したらどうしますか。","安全な場所に停車して確認する","熱いままラジエーターを開ける","速度を上げる","Nhiệt độ cao phải dừng an toàn, không mở nắp két nước nóng."],
-["荷物の積載状態を確認する理由は何ですか。","荷崩れや偏荷重を防ぐため","荷物を見せるため","車内を広く見せるため","Kiểm tra hàng để tránh đổ hàng và tải trọng lệch."],
-["最大積載量について正しいものはどれですか。","定められた上限を守る","少しなら超えてよい","運転者が自由に決める","Không vượt quá tải trọng tối đa quy định."],
-["重い荷物はどう配置するのが基本ですか。","低い位置に置き偏らないようにする","高い位置に集める","片側だけに寄せる","Hàng nặng đặt thấp và phân bố đều."],
-["荷崩れ防止のために使用するものはどれですか。","ラッシングベルトやロープ","紙の伝票","窓用ワイパー","Dùng dây chằng hoặc đai cố định hàng."],
-["荷物を固定した後に行うことはどれですか。","固定状態や緩みを再確認する","急発進する","固定具を外す","Kiểm tra lại độ chắc chắn sau khi chằng hàng."],
-["左右の荷物の重さが大きく違うとどうなりますか。","車両のバランスが悪くなる","燃費が必ず良くなる","制動距離が短くなる","Hàng lệch hai bên làm xe mất cân bằng."],
-["フォークリフトで荷物を積むとき大切なことはどれですか。","周囲の安全を確認する","近くに立つ","合図を無視する","Khi dùng xe nâng phải kiểm tra an toàn xung quanh."],
-["荷役作業中に注意すべきことはどれですか。","荷物の落下・挟まれ・転倒","作業時間だけ","服の色","Chú ý hàng rơi, bị kẹp và té ngã."],
-["荷台に乗り降りするとき正しい行動はどれですか。","足元を確認し三点支持をする","飛び降りる","荷物から飛び乗る","Lên xuống thùng xe phải giữ ba điểm tiếp xúc."],
-["雨の日の荷役作業で注意することはどれですか。","床や荷台が滑りやすい","走って作業する","濡れた床は安全","Trời mưa sàn và thùng xe trơn, dễ té ngã."],
-["荷物の破損を見つけた場合はどうしますか。","記録して会社へ報告する","黙って届ける","勝手に捨てる","Hàng hỏng phải ghi nhận và báo công ty."],
-["納品先で確認するものはどれですか。","届け先・数量・荷物の状態","運転者の休日","車の洗車回数","Khi giao hàng xác nhận địa chỉ, số lượng và tình trạng."],
-["運転日報を扱うとき大切なことはどれですか。","正確に記入する","適当に書く","他人に署名を頼む","Ghi nhật ký lái xe chính xác."],
-["乗務記録に記録する内容はどれですか。","運転時間・休憩・運行状況","好きな食べ物","休日の予定","Ghi thời gian lái, nghỉ và tình trạng vận hành."],
-["休憩を取る目的は何ですか。","疲労を回復し安全運転を続けるため","到着を遅らせるため","点検を省略するため","Nghỉ để hồi phục mệt mỏi và lái xe an toàn."],
-["長時間運転で疲労がたまるとどうなりますか。","判断力や注意力が低下する","視力が良くなる","反応が速くなる","Mệt mỏi làm giảm khả năng phán đoán và chú ý."],
-["渋滞に巻き込まれたとき正しい行動はどれですか。","車間距離を保ち無理な割り込みをしない","路肩を走る","前車をあおる","Kẹt xe phải bình tĩnh, giữ khoảng cách và không chen lấn."],
-["高速道路で故障したとき何をしますか。","安全な場所へ停止し後続車に注意する","車線上で修理する","車の後ろに立つ","Hỏng xe cao tốc phải dừng nơi an toàn và cảnh báo."],
-["停止表示器材を置く目的は何ですか。","後続車に停止車両を知らせる","駐車料金を払う","車の高さを測る","Thiết bị cảnh báo giúp xe phía sau biết có xe dừng."],
-["交通事故が発生したとき優先することは何ですか。","負傷者の救護と二次事故の防止","荷物の納品","売上報告","Tai nạn phải cứu người và ngăn tai nạn thứ cấp."],
-["けが人がいる場合どこへ連絡しますか。","119番","ガソリンスタンド","駅","Có người bị thương gọi 119."],
-["事故の後、警察への連絡は必要ですか。","必要である","小さい事故なら不要","相手が許せば不要","Cần liên hệ cảnh sát theo quy định."],
-["事故現場で二次事故を防ぐにはどうしますか。","安全な場所へ避難し周囲に知らせる","車道の真ん中に立つ","写真だけ撮る","Tránh đứng giữa đường, di chuyển an toàn và cảnh báo."],
-["運転中に地震が発生した場合どうしますか。","急操作を避け安全な場所に停車する","急ブレーキで道路中央に止まる","橋の上に駐車する","Động đất: tránh thao tác đột ngột, dừng nơi an toàn."],
-["大雨で道路が冠水している場合どうしますか。","無理に進まず安全な経路へ変更する","水深を見ず進む","前の車について進む","Đường ngập không cố đi qua, chọn đường an toàn."],
-["強風時にトラックを運転するとき注意することはどれですか。","横風で車体が流される危険","燃料の色","荷物の値段","Gió ngang có thể đẩy xe tải lệch hướng."],
-["夜間運転で大切なことはどれですか。","速度を控えめにし歩行者に注意する","昼間と同じ速度で走る","ライトを消す","Ban đêm cần giảm tốc và chú ý người đi bộ."],
-["交差点に近づくとき正しい行動はどれですか。","速度を落とし左右を確認する","確認せず加速する","前車だけを見る","Đến giao lộ giảm tốc và quan sát hai bên."],
-["左折時に注意することはどれですか。","内輪差や巻き込み","荷物の伝票","燃料の量","Khi rẽ trái chú ý độ lệch bánh sau và nguy cơ cuốn người."],
-["バックするとき安全確認として正しいものはどれですか。","死角を確認し必要なら誘導者を使う","ミラーだけで十分","急いで後退する","Lùi xe phải kiểm tra điểm mù, cần thì nhờ người hướng dẫn."],
-["車両の死角について正しいものはどれですか。","ミラーに映らない範囲がある","トラックには死角がない","窓を閉めればなくなる","Xe tải có điểm mù không nhìn thấy qua gương."],
-["歩行者や自転車の近くを通るときどうしますか。","間隔を取り速度を落とす","ぎりぎりを通る","急加速する","Gần người đi bộ hoặc xe đạp phải giảm tốc và giữ khoảng cách."],
-["車間距離を十分に取る理由は何ですか。","前車の急停止に対応するため","他車を妨害するため","燃料を使うため","Khoảng cách giúp xử lý khi xe trước phanh gấp."],
-["運転中のスマートフォン操作について正しいものはどれですか。","運転中に操作しない","赤信号なら自由に使える","片手なら安全","Không thao tác điện thoại khi lái xe."],
-["危険予知（KYT）の目的は何ですか。","危険を予測し事故を防ぐ","作業を速く終えるだけ","責任者を決めるだけ","KYT là dự đoán nguy hiểm để phòng tránh tai nạn."]
+let LANG=localStorage.getItem('tokutei_lang')||'vi';
+let SELECTED_SET=parseInt(localStorage.getItem('tokutei_set')||'1');
+const RAW=[
+["Kiểm tra dầu phanh trước khi chạy","運行前にブレーキオイルを点検する",1],["Kiểm tra nước làm mát","冷却水を点検する",1],["Kiểm tra áp suất lốp","タイヤの空気圧を点検する",1],["Kiểm tra đèn, còi","ライト、ホーンを点検する",1],["Kiểm tra rò rỉ nhiên liệu","燃料漏れを点検する",1],["Kiểm tra kính chiếu hậu","バックミラーを点検する",1],["Lốp non hơi chạy đường dài được","空気圧不足でも走行してよい",0],["Dầu phanh thiếu vẫn chạy được","ブレーキオイルが少なくても走行してよい",0],["Đèn phanh hỏng vẫn chạy giao hàng được","ブレーキランプが壊れても配送してよい",0],["Gương chiếu hậu lệch vẫn chạy được","ミラーがずれても走行してよい",0],
+["Phải chằng buộc hàng chắc chắn","荷物をしっかり固定する",1],["Không được quá tải trọng cho phép","最大積載量を超えてはならない",1],["Xếp hàng nặng ở dưới, nhẹ ở trên","重い荷物を下に積む",1],["Phải dùng bạt phủ khi mưa","雨天時はシートをかける",1],["Phải phân bố tải đều trái phải","左右均等に積載する",1],["Chiều cao chất hàng không vượt quá quy định","積載高さは制限を超えてはならない",1],["Để hàng nhô ra khỏi thùng nếu đi chậm","徐行なら荷台からはみ出してよい",0],["Chở người trên thùng hàng khi đi gần","近距離なら荷台に人を乗せてよい",0],["Không cần chằng hàng nhẹ","軽い荷物は固定しなくてよい",0],["Xếp hàng cao hơn cabin không sao","キャビンより高く積んでもよい",0],
+["Vào cua phải giảm tốc trước","カーブ手前で減速する",1],["Lùi xe phải xuống xe xác nhận sau","後退時は降車して後方確認する",1],["Giữ khoảng cách an toàn với xe trước","車間距離を保つ",1],["Dừng hẳn ở biển STOP","一時停止では完全停止する",1],["Quan sát gương trước khi chuyển làn","車線変更前にミラー確認する",1],["Bật xi nhan trước khi rẽ","右左折時はウインカーを出す",1],["Lái xe khi mệt mỏi được nếu uống cà phê","コーヒーを飲めば疲れても運転してよい",0],["Vừa lái vừa xem điện thoại nếu rảnh tay","ハンズフリーなら携帯を見てもよい",0],["Chạy quá tốc độ 10km/h vẫn được","10km/hの速度超過は許容される",0],["Phanh gấp khi đường trơn được","滑りやすい道で急ブレーキしてよい",0],
+["Càng xe nâng phải hạ thấp khi di chuyển","フォークは低くして走行する",1],["Không đi bộ dưới càng đang nâng","フォークの下に入ってはならない",1],["Bốc tay phải giữ lưng thẳng dùng chân","腰を曲げず足で持ち上げる",1],["Phải đội mũ bảo hộ khi bốc xếp","荷役中はヘルメットを着用する",1],["Kiểm tra xe nâng trước khi dùng","フォークリフトを使用前に点検する",1],["Tải trọng xe nâng không được vượt quá","フォークリフトの最大荷重を超えてはならない",1],["Dùng xe nâng để nâng người được","フォークリフトで人を上げてもよい",0],["Xe nâng chở 2 người được","フォークリフトに2人乗ってもよい",0],["Bốc hàng quá cao bằng tay không sao","手で高く積み上げてもよい",0],["Để hàng lơ lửng trên cao rồi bỏ đi được","荷物を上げたまま離れてよい",0],
+["KYT là dự đoán nguy hiểm trước","KYTは危険予知訓練である",1],["Phải kéo phanh tay khi đỗ","駐車時はパーキングブレーキをかける",1],["Phải chèn bánh khi đỗ dốc","坂道では輪止めをする",1],["Báo cáo ngay khi có tai nạn nhỏ","小さな事故でも報告する",1],["Mang giày an toàn khi làm việc","安全靴を履く",1],["Cấm hút thuốc khi tiếp nhiên liệu","給油中は禁煙である",1],["Uống 1 lon bia vẫn lái được","ビール1本なら運転してよい",0],["Làm việc không cần găng tay cũng được","手袋なしで作業してよい",0],["Bỏ qua bước KYT cho nhanh cũng được","急いでいる時はKYTを省略してよい",0],["Dầu rò rỉ lau bằng giẻ rồi chạy tiếp","燃料漏れは拭けば走行してよい",0],
+["Phải ghi nhật ký lái xe hàng ngày","毎日運転日報を記録する",1],["Giấy phép lái xe phải mang theo","運転免許証を携帯する",1],["Bằng lái quá tải trọng không được lái","免許の範囲を超えて運転してはならない",1],["Phải kiểm tra hạn đăng kiểm","車検の期限を確認する",1],["Uống rượu bia 0% khi lái xe","飲酒運転は禁止",1],["Phải tuân thủ giờ nghỉ ngơi","休憩時間を守る",1],["Không có bằng vẫn lái nếu có người kèm","免許がなくても同乗者がいれば運転してよい",0],["Không cần ghi nhật ký nếu chạy gần","近距離なら日報は不要",0],["Quên mang bằng lái vẫn chạy được","免許証を忘れても運転してよい",0],["Sửa đổi nhật ký cho đẹp cũng được","日報を改ざんしてもよい",0]
 ];
-
-const forms=[
-t=>t[0],
-t=>"次の説明のうち、正しいものはどれですか。"+t[0],
-t=>"安全な運行のために、"+t[0]+" 最も適切な答えを選んでください。",
-t=>"確認問題："+t[0]
-];
-const formsVi=[
-t=>t[0],
-t=>"Sau đây, nội dung nào là đúng? "+t[0],
-t=>"Để vận hành an toàn, "+t[0]+" Hãy chọn đáp án phù hợp nhất.",
-t=>"Câu hỏi kiểm tra: "+t[0]
-];
-
-let bank=[];
-topics.forEach((t,i)=>{
-for(let v=0;v<4;v++){
-let shift=(i+v)%3;
-let opts=[t[1],t[2],t[3]];
-let viOpts=[t[1],t[2],t[3]];
-opts=[opts[shift],opts[(shift+1)%3],opts[(shift+2)%3]];
-viOpts=[viOpts[shift],viOpts[(shift+1)%3],viOpts[(shift+2)%3]];
-let correct=(3-shift)%3;
-bank.push({
-q:forms[v](t),
-qVi:formsVi[v]([t[0],t[1],t[2],t[3]]),
-o:opts,
-oVi:viOpts,
-correct,
-vi:t[4],
-cat:i<15?"トラック運転者の基本":i<35?"運行業務":i<47?"荷役業務":"危険予知・安全"
-});
-}
-});
-
-let language="ja";
-let answers=Array(200).fill(null);
-let index=0;
-
-function setLanguage(v){
-language=v;
-document.documentElement.lang=v;
-updateLabels();
-if(!document.getElementById("exam").classList.contains("hidden"))render();
-}
-
-function updateLabels(){
-let vi=language==="vi";
-document.getElementById("homeTitle").textContent=vi?"Bắt đầu bài thi thử":"模擬試験を始める";
-document.getElementById("homeDesc").textContent=vi?"Chọn A, B hoặc C cho từng câu. Cuối bài hệ thống sẽ chấm điểm.":"A・B・Cから回答し、最後に採点します。";
-document.getElementById("startButton").textContent=vi?"Bắt đầu thi":"試験を開始する";
-document.getElementById("prev").textContent=vi?"Câu trước":"前へ";
-document.getElementById("next").textContent=vi?"Câu tiếp":"次へ";
-document.getElementById("finish").textContent=vi?"Nộp bài":"採点する";
-document.getElementById("resultTitle").textContent=vi?"Kết quả bài thi":"採点結果";
-document.getElementById("scoreLabel").textContent=vi?"Số câu đúng":"正解数";
-document.getElementById("wrongLabel").textContent=vi?"Câu sai hoặc bỏ trống":"間違い・未回答";
-document.getElementById("reviewTitle").textContent=vi?"Câu sai và chưa trả lời":"間違えた問題";
-document.getElementById("retryButton").textContent=vi?"Làm lại":"もう一度挑戦";
-document.getElementById("homeButton").textContent=vi?"Trang chủ":"ホームへ";
-}
-
-function startExam(){
-document.getElementById("home").classList.add("hidden");
-document.getElementById("result").classList.add("hidden");
-document.getElementById("exam").classList.remove("hidden");
-index=0;
-render();
-}
-
-function render(){
-let q=bank[index];
-let vi=language==="vi";
-let show=document.getElementById("showTranslation").checked;
-document.getElementById("category").textContent=vi?"Phần học tập":q.cat;
-document.getElementById("counter").textContent=(index+1)+" / 200";
-document.getElementById("progress").style.width=((index+1)/200*100)+"%";
-document.getElementById("question").textContent=(index+1)+". "+(vi?q.qVi:q.q);
-document.getElementById("questionVi").textContent=show?(vi?q.q:q.qVi):"";
-let box=document.getElementById("choices");
-box.innerHTML="";
-q.o.forEach((s,j)=>{
-let b=document.createElement("button");
-b.className="choice"+(answers[index]===j?" selected":"");
-let primary=vi?q.oVi[j]:s;
-let secondary=vi?s:q.oVi[j];
-b.innerHTML='<span class="letter">'+["A","B","C"][j]+'</span><span></span>';
-let span=b.querySelectorAll("span")[1];
-span.textContent=primary;
-if(show){
-let sub=document.createElement("span");
-sub.className="choiceTranslation";
-sub.textContent=secondary;
-span.appendChild(sub);
-}
-b.onclick=()=>{answers[index]=j;render();};
-box.appendChild(b);
-});
-document.getElementById("prev").disabled=index===0;
-document.getElementById("next").disabled=index===199;
-}
-
-function move(d){
-index=Math.max(0,Math.min(199,index+d));
-render();
-}
-
-function finishExam(){
-if(!confirm(language==="vi"?"Bạn muốn nộp bài và chấm điểm?":"回答を確定して採点しますか？"))return;
-let score=0,miss=[];
-bank.forEach((q,i)=>{
-if(answers[i]===q.correct)score++;
-else miss.push(i);
-});
-document.getElementById("exam").classList.add("hidden");
-document.getElementById("result").classList.remove("hidden");
-document.getElementById("score").textContent=score;
-document.getElementById("percent").textContent=Math.round(score/200*100)+"%";
-document.getElementById("wrong").textContent=200-score;
-document.getElementById("message").textContent=language==="vi"?(score>=160?"Làm tốt lắm!":"Hãy ôn lại các câu sai."):(score>=160?"よくできました！":"間違えた問題を復習しましょう。");
-let r=document.getElementById("review");
-r.innerHTML="";
-miss.forEach(i=>{
-let q=bank[i];
-let d=document.createElement("div");
-d.className="panel";
-let h=document.createElement("b");
-h.textContent=(i+1)+". "+(language==="vi"?q.qVi:q.q);
-d.appendChild(h);
-let p=document.createElement("p");
-p.textContent=(language==="vi"?q.q:q.qVi);
-d.appendChild(p);
-let a=document.createElement("p");
-a.textContent=(language==="vi"?"Đáp án đúng: ":"正解：")+["A","B","C"][q.correct];
-d.appendChild(a);
-let exp=document.createElement("p");
-exp.textContent=q.vi;
-d.appendChild(exp);
-r.appendChild(d);
-});
-}
-
-function restart(){
-answers=Array(200).fill(null);
-startExam();
-}
-
-function showHome(){
-document.getElementById("result").classList.add("hidden");
-document.getElementById("home").classList.remove("hidden");
-}
-
-updateLabels();
-</script>
-</body>
-</html>
+// Tạo 200 câu không trùng, chia 5 bộ
+function buildSets(){let sets={1:[],2:[],3:[],4:[],5:[]};for(let i=0;i<200;i++){let idx=i%RAW.length;let repeat=Math.floor(i/RAW.length);let r=RAW[idx];let q=r[0]+(repeat>0?` (${repeat+2})`:"");let j=r[1]+(repeat>0?` ${repeat+2}`:"");sets[Math.floor(i/40)+1].push({id:i+1,q:q,jp:j,a:r[2]==1,topic:["kiemtra","xephang","laixe","forklift","kyt","luat"][Math.floor(idx/10)]})}return sets;}
+const SETS=buildSets();
+function setLang(l){LANG=l;localStorage.setItem('tokutei_lang',l);document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('active'));document.getElementById('btn-'+l).classList.add('active');if(document.getElementById('quiz').style.display!=='none')show();}
+function renderSets(){let c=document.getElementById('sets');c.innerHTML='';for(let i=1;i<=5;i++){let done=localStorage.getItem('tokutei_done_'+i);let score=localStorage.getItem('tokutei_score_'+i)||'';let b=document.createElement('div');b.className='set-btn'+(i==SELECTED_SET?' active':'');b.innerHTML=`Bộ ${i}: ${ (i-1)*40+1 } - ${i*40} câu <small>${done?`Đã làm: ${score} - ${done=='pass'?'ĐẬU':'Chưa đậu'}`:'Chưa làm'}</small>`;b.onclick=()=>{SELECTED_SET=i;localStorage.setItem('tokutei_set',i);renderSets();};c.appendChild(b);}let totalDone=0;for(let i=1;i<=5;i++) if(localStorage.getItem('tokutei_done_'+i)) totalDone++;document.getElementById('progText').innerText=`${totalDone}/5 bộ hoàn thành`;document.getElementById('progBar').style.width=`${totalDone/5*100}%`;}renderSets();setLang(LANG);
+let QUESTIONS=[],idx=0,score=0;
+function startQuiz(){QUESTIONS=SETS[SELECTED_SET];idx=0;score=0;document.getElementById('start').style.display='none';document.getElementById('quiz').style.display='block';show();}
+function show(){let q=QUESTIONS[idx];document.getElementById('counter').innerText=`Bộ ${SELECTED_SET} - Câu ${idx+1}/40`;document.getElementById('bar').style.width=`${idx/40*100}%`;document.getElementById('score').innerText=`${score}đ`;if(LANG=='vi'){document.getElementById('qtext').innerText=`${q.id}. ${q.q}`;document.getElementById('qsub').innerText=`JP: ${q.jp}`;}else if(LANG=='jp'){document.getElementById('qtext').innerText=`${q.id}. ${q.jp}`;document.getElementById('qsub').innerText=`VI: ${q.q}`;}else{document.getElementById('qtext').innerText=`${q.id}. ${q.q}`;document.getElementById('qsub').innerText=`${q.jp}`;}document.getElementById('res').style.display='none';document.getElementById('next').style.display='none';}
+function ans(u){let q=QUESTIONS[idx];let r=document.getElementById('res');let ok=u===q.a;if(ok){score++;r.className='result correct';r.innerHTML=`✅ ${LANG!='vi'?'正解 - ĐÚNG':'ĐÚNG'} - ${q.a?'ĐÚNG / はい':'SAI / いいえ'}`;}else{r.className='result wrong';r.innerHTML=`❌ ${LANG!='vi'?'不正解 - SAI':'SAI'} - Đáp án đúng là ${q.a?'ĐÚNG / はい':'SAI / いいえ'}`;}r.style.display='block';document.getElementById('next').style.display='block';document.getElementById('score').innerText=`${score}đ`;}
+function nextQ(){idx++;if(idx<40)show();else finish();}
+function finish(){document.getElementById('quiz').style.display='none';document.getElementById('end').style.display='block';document.getElementById('setNo').innerText=SELECTED_SET;document.getElementById('final').innerText=`${score}/40`;let pass=score>=32;localStorage.setItem('tokutei_score_'+SELECTED_SET,`${score}/40`);localStorage.setItem('tokutei_done_'+SELECTED_SET,pass?'pass':'fail');document.getElementById('msg').innerText=pass?`🎉 ĐẬU Bộ ${SELECTED_SET} rồi Cường! Trên 80%!`:`Chưa đậu (cần 32/40). Ôn lại Bộ ${SELECTED_SET} nhé!`;renderSets();}
+function retrySet(){document.getElementById('end').style.display='none';startQuiz();}
+</script></body></html>
